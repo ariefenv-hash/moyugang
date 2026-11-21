@@ -500,7 +500,7 @@ export default function App() {
       <AchievementToast toasts={achievementToasts} onExpire={handleToastExpire} />
       {/* View Router */}
       {mode === 'MENU' && (
-        <div className="relative min-h-screen flex flex-col justify-between overflow-hidden paper-grain text-ink">
+        <div className="relative min-h-screen flex flex-col justify-between overflow-x-hidden paper-grain text-ink">
           {/* 远山淡墨：纸面顶部若隐若现 */}
           <div className="absolute inset-x-0 top-0 h-64 md:h-80 pointer-events-none overflow-hidden">
             <img
@@ -514,7 +514,7 @@ export default function App() {
           </div>
 
           {/* 天杆：题签横档 */}
-          <header className="relative z-10 flex items-center justify-between gap-8 px-8 py-4 border-b rule-ink-strong">
+          <header className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:gap-8 sm:px-8 py-4 border-b rule-ink-strong">
             <div className="flex items-center gap-3">
               <span className="seal w-8 h-8 flex items-center justify-center text-base font-bold shrink-0" aria-hidden="true">墨</span>
               <span className="text-xl font-bold font-serif tracking-widest text-ink-strong">
@@ -570,7 +570,7 @@ export default function App() {
           </header>
 
           {/* Hero Center Display */}
-          <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-12">
+          <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-12 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-12">
             {/* Left Column: Calligraphy Title & Pitch */}
             <div className="flex-1 max-w-lg space-y-6">
               <motion.div
@@ -612,7 +612,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.24 }}
-                className="flex flex-wrap items-center gap-4 pt-2"
+                className="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-2"
               >
                 <button
                   onClick={() => setMode('LEVEL_SELECT')}
@@ -684,7 +684,7 @@ export default function App() {
               className="relative shrink-0 scroll-mount-thin p-3 md:p-4"
             >
               <div className="flex gap-3">
-                <div className="relative w-64 h-72 md:w-72 md:h-80 overflow-hidden">
+                <div className="relative w-full max-w-[16rem] h-56 sm:w-64 sm:h-72 md:w-72 md:h-80 overflow-hidden">
                   <img
                     src={bgHeroAvatar}
                     alt="云砚·青莲剑仙"
@@ -713,19 +713,19 @@ export default function App() {
           </main>
 
           {/* 地杆：卷尾 */}
-          <footer className="relative z-10 flex flex-wrap items-center justify-between gap-2 px-8 py-4 border-t rule-ink text-xs text-ink-light">
+          <footer className="relative z-10 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-8 py-4 border-t rule-ink text-xs text-ink-light">
             <span className="font-serif tracking-wider">《墨韵战纪》主线十章徐徐展开 —— 风雅、山河两卷已备</span>
             <div className="flex items-center gap-4">
               <button
                 onClick={() => setShowAchievements(true)}
-                className="text-ink-mid hover:text-cinnabar transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="text-ink-mid hover:text-cinnabar transition-colors flex items-center gap-1.5 cursor-pointer min-h-[44px] px-1"
               >
                 <Award className="w-3.5 h-3.5" />
                 文心宝箓（{progress.achievements.length}/{ACHIEVEMENTS.length}）
               </button>
               <button
                 onClick={handleResetProgress}
-                className="text-ink-light hover:text-ink-mid transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="text-ink-light hover:text-ink-mid transition-colors flex items-center gap-1.5 cursor-pointer min-h-[44px] px-1"
               >
                 <RotateCcw className="w-3 h-3" />
                 重置感悟进度

@@ -101,8 +101,8 @@ export const PavilionArchive: React.FC<PavilionArchiveProps> = ({ progress, onBa
       </div>
 
       {/* 顶栏 */}
-      <header className="relative z-10 flex items-center justify-between gap-3 sm:gap-8 px-4 sm:px-8 py-4 border-b rule-ink-strong">
-        <div className="flex items-center gap-3 sm:gap-4 whitespace-nowrap shrink-0 min-w-0">
+      <header className="relative z-10 flex flex-wrap items-center justify-between gap-y-2 gap-x-3 sm:gap-8 px-4 sm:px-8 py-4 border-b rule-ink-strong">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
           <button onClick={onBack} className="btn-ink flex items-center gap-1.5 px-3 py-1.5 text-xs shrink-0">
             <ChevronLeft className="w-4 h-4" />
             返回主卷

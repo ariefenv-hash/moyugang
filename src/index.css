@@ -290,9 +290,37 @@
 html,
 body,
 #root {
-  height: 100%;
-  overscroll-behavior: none;
+  min-height: 100%;
+  height: auto;
+  overscroll-behavior: contain;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== 移动端布局修复（2026-11-21 实机问题）=====
+   原实现 body overflow-hidden + height:100% 把整页锁死：内容超出视口时
+   既看不到也无法用手指滚动；章节页 3138px 内容 / 844px 视口即为此故。
+   现在纵向交给 body 正常滚动，横向只裁背景装饰层。 */
+body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  /* 触控目标下限：原页脚按钮仅 16px 高、顶栏图标 32×32 */
+  button,
+  [role='button'] {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  /* 战斗页是全屏画布，HUD 需保持原有紧凑高度，单独豁免 */
+  .hud-crisp button,
+  .hud-crisp [role='button'] {
+    min-height: 0;
+  }
+  /* 100vh 在移动浏览器含地址栏，改用动态视口高度 */
+  .h-screen { height: 100dvh; }
+  .min-h-screen { min-height: 100dvh; }
 }
 
 /* ===== 战斗 HUD 高分屏细描边（Task 32 壹阶段 / Task 49 贰阶段） =====

@@ -147,8 +147,8 @@ export const ChapterSelect: React.FC<ChapterSelectProps> = ({
       </div>
 
       {/* Top Bar */}
-      <header className="relative z-10 flex items-center justify-between gap-3 sm:gap-8 px-4 sm:px-8 py-4 border-b rule-ink-strong">
-        <div className="flex items-center gap-3 sm:gap-4 whitespace-nowrap shrink-0 min-w-0">
+      <header className="relative z-10 flex flex-wrap items-center justify-between gap-y-2 gap-x-3 sm:gap-8 px-4 sm:px-8 py-4 border-b rule-ink-strong">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
           <button
             onClick={onBackToMenu}
             className="btn-ink flex items-center gap-1.5 px-3 py-1.5 text-xs shrink-0"
@@ -169,7 +169,7 @@ export const ChapterSelect: React.FC<ChapterSelectProps> = ({
           <span>墨道通幽</span>
         </nav>
 
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
           <div className="flex items-center gap-2 px-3 py-1.5 panel-paper-deep">
             <Sparkles className="w-3.5 h-3.5 text-tenghuang" />
             <span className="text-xs text-ink-mid">灵玉</span>
@@ -189,7 +189,7 @@ export const ChapterSelect: React.FC<ChapterSelectProps> = ({
       </header>
 
       {/* Main Content */}
-      <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col">
+      <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col">
         {/* ===== 每日试炼通栏：墨历问战（同日答卷恒定，首胜独享灵玉） ===== */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -363,7 +363,7 @@ export const ChapterSelect: React.FC<ChapterSelectProps> = ({
               <button
                 key={c.id}
                 onClick={() => setActiveChapterId(c.id)}
-                className={`shrink-0 flex flex-col items-start gap-0.5 px-3.5 py-2 border text-left transition-colors cursor-pointer ${
+                className={`shrink-0 flex flex-col items-start gap-0.5 px-2.5 sm:px-3.5 py-2 border text-left transition-colors cursor-pointer ${
                   isActive
                     ? 'border-cinnabar/80 bg-paper-deep/80 shadow-[0_6px_18px_-8px_rgba(150,40,30,0.45)]'
                     : 'rule-ink bg-paper-deep/40 hover:border-daiqing/60'

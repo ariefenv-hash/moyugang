@@ -90,8 +90,8 @@ export const PavilionUpgrades: React.FC<PavilionUpgradesProps> = ({
   return (
     <div className="relative min-h-screen paper-grain text-ink flex flex-col font-sans select-none overflow-x-hidden">
       {/* Top Bar Contract */}
-      <header className="relative z-10 flex items-center justify-between gap-3 sm:gap-8 px-4 sm:px-8 py-4 border-b rule-ink-strong">
-        <div className="flex items-center gap-3 sm:gap-4 whitespace-nowrap shrink-0 min-w-0">
+      <header className="relative z-10 flex flex-wrap items-center justify-between gap-y-2 gap-x-3 sm:gap-8 px-4 sm:px-8 py-4 border-b rule-ink-strong">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
           <button
             onClick={onBack}
             className="btn-ink flex items-center gap-1.5 px-3 py-1.5 text-xs shrink-0"
@@ -112,7 +112,7 @@ export const PavilionUpgrades: React.FC<PavilionUpgradesProps> = ({
           <span>墨阁基业</span>
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 px-3 py-1.5 panel-paper-deep">
             <Sparkles className="w-3.5 h-3.5 text-tenghuang" />
             <span className="text-xs text-ink-mid">可用灵玉</span>
